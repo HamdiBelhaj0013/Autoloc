@@ -12,4 +12,7 @@ public interface IVehiculeService {
     List<Vehicule> getAllVehicules();
     Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+    List<Vehicule> recupererParModele (String m);
+    List<Vehicule> recupererParVilleTriesParTarif(String ville);
+    List<Vehicule> recupererVehiculesJamaisReserves();
 }

@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autolocapi.domain.Client;
 import tn.esprit.autolocapi.repository.ClientRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -36,5 +37,15 @@ public class IClientImp implements IClientService {
     @Override
     public List<Client> getAllClients() {
         return clientRepository.findAll();
+    }
+
+    @Override
+    public List<Client> recupererClientsParNom(String nom) {
+        return clientRepository.findByNomContaining(nom);
+    }
+
+    @Override
+    public List<Client> recupererClientsInscritsApres(LocalDate date) {
+        return clientRepository.findByDateInscriptionAfter(date);
     }
 }

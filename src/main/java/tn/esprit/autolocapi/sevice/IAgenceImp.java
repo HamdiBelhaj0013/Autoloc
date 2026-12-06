@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autolocapi.domain.Agence;
 import tn.esprit.autolocapi.domain.Vehicule;
+import tn.esprit.autolocapi.dto.AgenceVehiculeCountDTO;
 import tn.esprit.autolocapi.repository.AgenceRepository;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
 
@@ -54,5 +55,10 @@ public class IAgenceImp implements IAgenceService {
         }
         vehiculeRepository.saveAll(vehicules);
         return saved;
+    }
+
+    @Override
+    public List<AgenceVehiculeCountDTO> nombreVehiculesParAgence() {
+        return agenceRepository.nombreVehiculesParAgence();
     }
 }

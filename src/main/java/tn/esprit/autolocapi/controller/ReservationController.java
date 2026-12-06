@@ -1,10 +1,13 @@
 package tn.esprit.autolocapi.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Reservation;
 import tn.esprit.autolocapi.sevice.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -37,5 +40,13 @@ public class ReservationController {
     @GetMapping("/all")
     public List<Reservation> getAllReservations() {
         return reservationService.getAllReservations();
+    }
+
+    @Operation(summary = "reservations dont la date de debut est comprise entre deux dates")
+    @GetMapping("/recupererReservationsEntreDates")
+    public List<Reservation> recupererReservationsEntreDates(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return reservationService.recupererReservationsEntreDates(debut, fin);
     }
 }

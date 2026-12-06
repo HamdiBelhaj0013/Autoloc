@@ -7,6 +7,8 @@ import tn.esprit.autolocapi.domain.Paiement;
 import tn.esprit.autolocapi.repository.ContratRepository;
 import tn.esprit.autolocapi.repository.PaiementRepository;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -41,6 +43,11 @@ public class IPaiementImp implements IPaiementService {
     @Override
     public List<Paiement> getAllPaiements() {
         return paiementRepository.findAll();
+    }
+
+    @Override
+    public BigDecimal totalPaiementsEntreDates(LocalDate debut, LocalDate fin) {
+        return paiementRepository.totalPaiementsEntreDates(debut, fin);
     }
 
     private Contrat loadContrat(Contrat contrat) {

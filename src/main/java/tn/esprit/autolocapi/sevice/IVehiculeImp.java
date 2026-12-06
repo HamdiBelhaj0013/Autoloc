@@ -73,6 +73,21 @@ public class IVehiculeImp implements IVehiculeService {
         return vehiculeRepository.save(v);
     }
 
+    @Override
+    public List<Vehicule> recupererParModele(String m) {
+        return vehiculeRepository.findByModeleStartingWithIgnoreCase(m);
+    }
+
+    @Override
+    public List<Vehicule> recupererParVilleTriesParTarif(String ville) {
+        return vehiculeRepository.findByAgenceVilleOrderByTarifJournalierAsc(ville);
+    }
+
+    @Override
+    public List<Vehicule> recupererVehiculesJamaisReserves() {
+        return vehiculeRepository.vehiculesJamaisReserves();
+    }
+
     private Agence loadAgence(Agence agence) {
         if (agence == null || agence.getIdAgence() == null) {
             throw new RuntimeException("Agence obligatoire");

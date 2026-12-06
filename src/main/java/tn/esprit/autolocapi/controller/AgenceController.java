@@ -1,8 +1,10 @@
 package tn.esprit.autolocapi.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Agence;
+import tn.esprit.autolocapi.dto.AgenceVehiculeCountDTO;
 import tn.esprit.autolocapi.sevice.IAgenceService;
 
 import java.util.List;
@@ -42,5 +44,11 @@ public class AgenceController {
     @PostMapping("/ajouterAgenceEtAffecterVehicules")
     public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
+    }
+
+    @Operation(summary = "nombre de vehicules par agence (GROUP BY / COUNT)")
+    @GetMapping("/nombreVehiculesParAgence")
+    public List<AgenceVehiculeCountDTO> nombreVehiculesParAgence() {
+        return agenceService.nombreVehiculesParAgence();
     }
 }

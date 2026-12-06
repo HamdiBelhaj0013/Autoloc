@@ -1,5 +1,6 @@
 package tn.esprit.autolocapi.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Vehicule;
@@ -47,5 +48,21 @@ public class VehiculeController {
     @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
     public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
+    @GetMapping("/recupererVehiculesParModele/{m}")
+    public List<Vehicule> recupererVehiculesParModele(@PathVariable String m) {
+        return vehiculeService.recupererParModele(m);
+    }
+
+    @Operation(summary = "vehicules d'une ville tries par tarif journalier croissant")
+    @GetMapping("/recupererVehiculesParVilleTriesParTarif")
+    public List<Vehicule> recupererVehiculesParVilleTriesParTarif(@RequestParam String ville) {
+        return vehiculeService.recupererParVilleTriesParTarif(ville);
+    }
+
+    @Operation(summary = "vehicules jamais reserves (sous-requete NOT IN)")
+    @GetMapping("/recupererVehiculesJamaisReserves")
+    public List<Vehicule> recupererVehiculesJamaisReserves() {
+        return vehiculeService.recupererVehiculesJamaisReserves();
     }
 }

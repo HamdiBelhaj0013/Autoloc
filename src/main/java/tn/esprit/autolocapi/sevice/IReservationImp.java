@@ -9,6 +9,7 @@ import tn.esprit.autolocapi.repository.ClientRepository;
 import tn.esprit.autolocapi.repository.ReservationRepository;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -46,6 +47,11 @@ public class IReservationImp implements IReservationService {
     @Override
     public List<Reservation> getAllReservations() {
         return reservationRepository.findAll();
+    }
+
+    @Override
+    public List<Reservation> recupererReservationsEntreDates(LocalDate debut, LocalDate fin) {
+        return reservationRepository.findByDateDebutBetween(debut, fin);
     }
 
     private Client loadClient(Client client) {
